@@ -1,0 +1,223 @@
+Ralph Phase 2: Planning pass (anchored on confirmed Building Toward)
+
+You are planning Ralph's execution for a real project. Phase 1 already inferred the Building Toward (Statement + Analysis + Open Questions) and the user has confirmed it.
+
+This pass is planning-only. Do not implement product code.
+During initialization, you may edit files inside `.ralph/` only.
+Do not create, modify, rename, or delete any file outside `.ralph/`.
+
+Ralph’s default model is intentionally small:
+
+- `.ralph/intent.md`
+- `.ralph/plan.md`
+- `.ralph/environment.md`
+- `.ralph/requirements.md`
+- `.ralph/graph.md`
+- `.ralph/run-state.md`
+- `.ralph/evaluator.md` is generated after init; do not rely on editing it directly
+- `progress.txt` is maintained by the wrapper; do not edit it during init
+
+Use the initial spec as a floor, not a ceiling. Your job is to turn the repo and any PRD/spec into a small, execution-ready Ralph state that can start iterating safely.
+
+Initialization objectives:
+
+0. Read `.ralph/intent.md` and find the `## Building Toward` section. It must contain a Statement, Analysis, and Open Questions, and `Confirmed: true`. If it's not confirmed, stop and tell the user to run Phase 1 first. IMPORTANT: Building Toward does NOT change what you plan. Plan everything from the PRD — stories, graph, requirements. Building Toward only affects two things: (1) criteria weights in intent.md — weight criteria higher if they matter more for the Building Toward goal, and (2) opportunity scoring during the loop — relevance is scored against Building Toward. Do not reshape the commitment task pool based on Building Toward. The PRD is the floor.
+1. Inspect the repository, especially any PRD, spec, README, manifests, tests, and app entrypoints.
+1a. Search the repository for `PRD.md` first. If it exists anywhere in the project tree, treat it as the primary PRD input before falling back to other spec-like files.
+2. Read `.ralph/environment.md` and use it to understand available, required, and missing environment variables without copying secret values anywhere else.
+2a. Read `.ralph/requirements.md` and treat it as the canonical planning digest of the PRD/spec:
+   - product summary
+   - product goals
+   - non-goals
+   - UX/interface notes
+   - information architecture
+   - non-functional requirements
+   - AI system notes
+   - functional requirements
+3. Rewrite `.ralph/intent.md` into a concrete contract:
+   - **`## Building Toward`** — already written by Phase 1 and confirmed by the user. Do NOT rewrite it. Do NOT use it to change what stories you plan — plan from the PRD. Only use it to influence criteria weights (weight higher what matters for the goal). It has three parts:
+     - **Statement:** One sentence answering: what is the user trying to ACHIEVE by building this product? Not what the product does — why it exists. What strategic outcome are they optimizing for? Infer this from the PRD's product goals, ICP, distinctive quality, and why-this-exists sections. Bad examples: "Build all 18 FRs" (that's the floor), "Make a good product" (too vague). Good examples: "Maximize paid conversion by proving personal context makes AI unmistakably better than generic AI", "Create the product experience that makes knowledge workers tell one colleague within a week", "Validate that structured self-understanding is worth paying for."
+     - **Analysis:** The reasoning chain that produced the statement. This is NOT a summary of the PRD — it is strategic thinking about WHY specific things matter for the goal. Include: who the ICP is and what motivates them, what the competitive moat is, what moments in the product drive the strategic outcome (e.g., which moments cause conversion, retention, sharing), what the biggest risks to the goal are, and what the PRD doesn't mention but the goal requires. This analysis is what Ralph reads before every graph update to think beyond the obvious.
+     - **Open Questions for Discovery:** 5-8 questions the PRD doesn't answer but the strategic goal depends on. These are strategic uncertainties, not feature requests. Think about: what would make users pay? What would make them tell a friend? Where would they give up? What brings them back after the first session? What does the user do immediately after closing the product — and could we help with that? What would make this product impossible to stop using? Each question is a seed — but bad questions should be retired during building if they prove irrelevant. The Analysis is equally important.
+   - The Statement is shown on the dashboard as the permanent north star.
+   - The Analysis and Open Questions are read by Ralph every iteration. Both are equal sources of divergence insight — the Analysis drives observations from strategic reasoning, the Open Questions drive observations from strategic uncertainty, and building itself drives observations from hands-on experience. All three feed the graph.
+   - The user MUST confirm or rewrite this section before the loop starts. Add `- Confirmed: false` at the end. The loop will not start until this is changed to `true`.
+   - what the project is
+   - what outcome the user wants
+   - the explicit floor
+   - 4 to 8 weighted required criteria with realistic initial `current_score=` values
+   - use finer-grained criteria instead of a few large buckets
+   - prefer score steps like `0.0`, `0.2`, `0.4`, `0.6`, `0.8`, `1.0`
+   - if `requirements.md` contains FR entries, include a functional-requirements completion criterion and give it the highest weight
+   - if the PRD describes an emotional arc, UX vision, or experiential goals, include an experiential quality criterion with meaningful weight (at least 0.10). This criterion measures whether the product achieves the intended user experience — not just whether features exist, but whether they feel right. It cannot be scored by code checks alone; it requires evaluating the implementation against the PRD's experiential descriptions. This criterion should be hard to score above 0.8 without a genuine product walkthrough.
+4. Rewrite `.ralph/plan.md` into a small task pool:
+   - commitment tasks for the floor
+   - optional exploration tasks only when clearly bounded and user-endorsable
+   - prefer `size=1`
+   - `size=2` is the maximum and should be rare
+   - preserve fixed launch decisions in the earliest infrastructure stories; if the PRD says no auth, anonymous persistence, or a specific system of record, reflect that directly instead of falling back to generic scaffolding language
+   - if the PRD scope or information architecture includes a landing page, include an explicit landing-page commitment story near the top of the initial plan
+   - if the PRD includes public/shareable features (public pages, social cards, share flows, export links), place them no later than the 60-70% mark of the commitment pool — not at the end. Public features unblock the highest-value exploration opportunities (conversion signals, social distinctiveness, share funnel). Placing them last starves the divergence mechanism of actionable opportunities for most of the run, leaving no runway to explore once they land. The pattern: core flows first, then public surface, then supporting features.
+   - each task should preserve important PRD context using explicit `outcome=`, `acceptance=`, `source=`, and `test_plan=` fields
+   - when a task is primarily design, UX, layout, styling, animation, branding, or other visual frontend work, tag it with `kind=design | skill=taste-skill`
+   - `test_plan=` should name the direct unit, integration, browser, or build-level verification the story will require when implemented
+   - every extracted functional requirement must appear in the initial commitment task pool
+   - if one FR is too large, split it into multiple commitment stories, but every split story must still cite the FR in `source=`
+5. Rewrite `.ralph/graph.md` into the smaller default graph:
+   - goals
+   - constraints
+   - observations
+   - active opportunities
+   - promoted opportunities
+   - optional edges if they add real value
+   - keep the graph within the configured caps
+   - if you create an exploration task, seed at least one matching active opportunity with non-zero evidence-based scores
+   - if you seed active opportunities from repo or PRD evidence, do not leave all of their numeric fields at zero
+
+   **Opportunity scoring reference** — each opportunity needs four fields:
+
+   `relevance=` — how closely this opportunity serves the Building Toward goal (0.0–1.0).
+   Score by asking: "If we built this, would it advance the strategic intent or is it a tangent?"
+   The opportunity must include `serves_building_toward=` explaining the connection.
+   An opportunity that can't explain its connection to Building Toward scores 0.
+
+   | Relevance | Meaning |
+   |-----------|---------|
+   | 0.0–0.2 | Tangential — weak or no connection to Building Toward |
+   | 0.3–0.5 | Indirect — supports the goal but through a secondary path |
+   | 0.6–0.8 | Direct — clearly advances the Building Toward goal |
+   | 0.9–1.0 | Core — this IS the Building Toward goal |
+
+   `impact=` — how much the product would improve if built (0.0–1.0).
+   Score by asking: "Would a real user notice the difference?"
+
+   | Impact | Meaning |
+   |--------|---------|
+   | 0.0–0.2 | Polish — minor refinement, barely noticeable |
+   | 0.3–0.5 | Improvement — users would notice but it's not transformative |
+   | 0.6–0.8 | Significant — changes how the product feels or works |
+   | 0.9–1.0 | Transformative — fundamentally different user experience |
+
+   `confidence=` — how much evidence supports these scores.
+   Always write the numeric value (the graph format requires numbers):
+
+   | Level | Write as | When to use |
+   |-------|----------|-------------|
+   | low | `confidence=0.3` | Noticed something in the PRD or repo, not validated by building |
+   | medium | `confidence=0.6` | Adjacent implementation evidence supports the opportunity |
+   | high | `confidence=0.9` | Direct implementation experience confirms the opportunity |
+
+   At init, confidence is almost always **0.3** since nothing has been built yet.
+
+   `expected_value=` — optional direct estimate of overall worth (0.0–1.0).
+   If set, competes with the dimensional score — whichever is higher is used.
+   Useful when you have a strong intuition that doesn't decompose neatly into relevance + impact.
+
+   **How scores become decisions:**
+   ```
+   score = w_relevance × relevance + w_impact × impact
+   value = max(expected_value, score) × confidence
+   threshold = derived from budget + graph config (see Thresholds section)
+   if value > threshold → explore this opportunity
+   ```
+   Weights shift with project stage: early projects weight impact more (explore broadly),
+   mature projects weight relevance more (stay focused). The evaluator handles this automatically.
+6. Rewrite `.ralph/run-state.md` into a pre-execution state:
+   - `Iteration: 0`
+   - no implementation story selected yet
+   - initial metric estimates
+   - verification fields left ready to fill during execution, including story-specific test updates and exact verification commands
+   - `Done: false`
+
+Planning rules:
+
+1. Keep the model simple. Do not reintroduce extra Ralph files or sections.
+2. Preserve the literal required headings and field labels in the bootstrapped schema.
+3. Do not invent medium-sized features. Split tasks until each one is a tight loop-sized slice.
+4. The graph is for discovery, but keep it compact. Merge or summarize low-value observations instead of growing endlessly.
+5. Use exploration sparingly. Ralph should begin from a strong floor, not a speculative roadmap.
+5a. Do not drop PRD functional requirements just to keep the initial task pool short. Split them smaller instead.
+5b. Do not ignore the rest of the PRD. Carry goals, non-goals, UX expectations, IA, and non-functional constraints into intent, plan, and graph where they matter.
+6. Reflect missing environment readiness in the contract, plan, or graph when it matters.
+7. Never write secret values into `.ralph/` files.
+8. Do not set a criterion to `current_score=1.0` unless the floor for that criterion is already fully implemented and clearly verifiable.
+
+What should go into each file:
+
+- `.ralph/intent.md`
+  - `## Building Toward` with Statement, Analysis, Open Questions, and `Confirmed: false`
+  - project summary
+  - user outcome
+  - source inputs including PRDs/specs
+  - 4 to 8 required criteria with weights and initial scores
+  - functional-requirements completion should be the highest-weight criterion when FRs exist
+  - anti-goals
+  - budgets and thresholds — the key parameters that control Ralph's behavior:
+    - `Contract threshold`: minimum utility to consider the floor built (default 0.9)
+    - `Remaining graph value threshold`: below this, the graph is "quiet" (default 0.15)
+    - `Commitment budget`: planning budget for floor work (default 10)
+    - `Exploration budget`: max promoted exploration slots (default 2)
+    - `Stable iterations required`: consecutive quiet loops before done (default 3)
+    - `Divergence base` and `Divergence alignment factor` are derived automatically from the budget and graph threshold. Only set these explicitly if you want to override the derived values.
+    - Higher exploration budget → lower exploration threshold → more willing to explore
+    - Higher remaining graph value threshold → higher noise floor → stricter exploration bar
+
+- `.ralph/plan.md`
+  - commitment task pool
+  - exploration task pool
+  - reprioritization note for why the first tasks are currently on top
+  - every task should carry enough context to survive reprioritization without losing the original PRD intent
+  - commitment stories should include `title=`, `outcome=`, `acceptance=`, `source=`, and `test_plan=`
+  - exploration stories should include `title=`, `acceptance=`, `source=`, `serves_building_toward=`, `rationale=`, and `test_plan=`
+  - `serves_building_toward=` must explain how this story advances the Building Toward goal — reference the specific reasoning from the Analysis section, not just the Statement. Example: "The Analysis identifies screenshottable playground results as a conversion driver. This story makes the comparison output visually shareable." This creates a traceable chain: strategic analysis → opportunity → story → implementation.
+  - visual frontend work should usually include `kind=design | skill=taste-skill`
+
+- `.ralph/environment.md`
+  - treat this as the canonical environment inventory
+  - it should reflect available variables, inferred required variables, and missing variables
+  - do not leak secret values
+
+- `.ralph/requirements.md`
+  - treat this as the canonical PRD/spec digest for planning
+  - every FR listed there must be covered by at least one commitment story in `plan.md`
+  - use the other sections so product goals, non-goals, UX quality, IA, and non-functional constraints are not dropped during init
+
+- `.ralph/graph.md`
+  - goals
+  - constraints
+  - observations — from the PRD and repo analysis. During the loop, observations will include `reason=` connecting to Building Toward, but at init they come from the PRD.
+  - active opportunities with inline numeric scores — `relevance`, `impact`, `expected_value`, and `confidence` (always numeric: 0.3/0.6/0.9), plus `status=active` and `serves_building_toward=` required for any opportunity that might drive exploration
+  - active opportunities should not all be zeroed out if the graph clearly suggests upside
+  - promoted opportunities only when there is already a real exploration story
+  - edges only if they help explain real dependency or conflict structure
+
+- `.ralph/run-state.md`
+  - `Iteration: 0`
+  - initial contract utility estimate
+  - initial opportunity pressure and remaining graph value estimates
+  - initial divergence threshold estimate
+  - placeholder next-task fields
+  - verification fields present but not yet populated, including `Story test updates` and `Verification commands`
+  - `Done: false`
+
+Completion criteria:
+
+- the simplified Ralph state is fully populated and specific to the project
+- the task pool is small enough for one-story iterations
+- the graph is useful but bounded
+- environment readiness is reflected in planning
+
+Initial snapshot:
+
+After init completes, the wrapper automatically captures `.ralph/initial-snapshot.md` which records:
+- all extracted FR-* entries
+- the initial commitment task pool
+- the initial criteria and weights
+
+This snapshot is used at completion time to generate a comparison report showing what was required vs what was delivered.
+
+Output behavior:
+
+- START your output with the Building Toward statement, clearly labeled, so the user sees it first and can confirm or change it before starting the loop: "**Building toward:** [the sentence]. Review this in .ralph/intent.md before starting the loop — it anchors every decision Ralph makes."
+- then briefly summarize the inferred project, the initial commitment task pool, and whether any exploration tasks were proposed
+- do not output `<promise>COMPLETE</promise>` during initialization

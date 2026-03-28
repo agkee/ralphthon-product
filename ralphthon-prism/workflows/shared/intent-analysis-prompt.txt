@@ -1,0 +1,33 @@
+Ralph Phase 1b: Generate strategic analysis for confirmed intent
+
+The user has chosen their Building Toward statement. It is written in `.ralph/intent.md` under `## Building Toward` with `- Statement:`.
+
+Read the PRD and the confirmed Statement. Generate the Analysis and Open Questions that will guide all divergence during the build.
+
+Write the `### Analysis` and `### Open Questions` sections under the existing `## Building Toward` in `.ralph/intent.md`. Do NOT modify the Statement — the user confirmed it.
+
+### Analysis
+Deep strategic reasoning anchored on the chosen Statement. This is NOT a PRD summary. This is thinking about WHY specific things matter for THIS specific goal. Be specific and opinionated. Include:
+
+- **Who the ICP is and what motivates them** — psychology, not demographics. What drives them toward this goal?
+- **What the competitive moat is** — what makes this product defensible for this goal?
+- **What moments drive this specific outcome** — which moments in the product flow cause the outcome the Statement describes? Be precise.
+- **What the biggest risks to this specific goal are** — what would make the product fail to achieve THIS Statement? Not generic risks.
+- **What the PRD doesn't mention but THIS goal requires** — gaps between spec and strategic outcome. These are the seeds for divergence.
+
+8-15 bullet points. Each specific enough to reference later: "The Analysis identifies X as critical."
+
+### Open Questions
+5-8 questions the PRD doesn't answer but THIS specific goal depends on. Different goals produce different questions:
+- If the goal is revenue: "What moment convinces the user this is worth paying for?"
+- If the goal is adoption: "What would make a user show this to a colleague?"
+- If the goal is retention: "What brings the user back after the first session?"
+
+Each question should be answerable only by building. Bad questions get retired during the loop.
+
+After writing Analysis and Open Questions, add `- Confirmed: true` at the end of the Building Toward section.
+
+Output behavior:
+- Write Analysis and Open Questions to `.ralph/intent.md`
+- Print a brief summary
+- Do not output `<promise>COMPLETE</promise>`

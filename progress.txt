@@ -1,0 +1,266 @@
+Ralph progress log
+2026-03-28T12:05:01-07:00 init_start status=started
+2026-03-28T12:05:01-07:00 init_stage phase=inventory status=ok note=environment_and_requirements_generated
+2026-03-28T12:05:02-07:00 init_stage phase=sync status=ok note=bootstrap_sync_complete
+2026-03-28T12:05:02-07:00 init_stage phase=preflight status=ok note=bootstrap_validation_complete
+2026-03-28T12:05:02-07:00 init_stage phase=planning status=start note=agent_planning_started
+2026-03-28T12:11:34-07:00 init_stage phase=planning status=ok note=agent_planning_finished
+2026-03-28T12:11:35-07:00 init_stage phase=postprocess status=ok note=state_normalized
+2026-03-28T12:31:03-07:00 loop_stage iteration=1 phase=preflight status=start note=refreshing_state
+2026-03-28T12:31:03-07:00 loop_stage iteration=1 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T12:31:03-07:00 loop_start iteration=1 pass=1 total_passes=50
+2026-03-28T12:31:03-07:00 loop_stage iteration=1 phase=selection status=ok note=story_story:electron-scaffold
+2026-03-28T12:31:03-07:00 loop_stage iteration=1 phase=execution status=start note=agent_pass_started
+2026-03-28T12:37:40-07:00 loop_stage iteration=1 phase=execution status=ok note=agent_pass_finished duration_seconds=396.700
+2026-03-28T12:37:40-07:00 loop_stage iteration=1 phase=repair status=start note=normalizing_state
+2026-03-28T12:37:40-07:00 loop_stage iteration=1 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T12:37:40-07:00 loop_stage iteration=1 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T12:37:40-07:00 loop_stage iteration=1 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T12:37:40-07:00 iteration 1 story=story:electron-scaffold done=false contract=0.048 pressure=0.192 remaining=0.524 divergence=0.318 stable_candidate=true
+2026-03-28T12:37:40-07:00 loop_stage iteration=1 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T12:37:40-07:00 loop_end iteration=1 pass=1 total_passes=50 duration_seconds=397.700 result=continued story=story:electron-scaffold
+2026-03-28T12:37:40-07:00 loop_stage iteration=2 phase=preflight status=start note=refreshing_state
+2026-03-28T12:37:41-07:00 loop_stage iteration=2 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T12:37:41-07:00 loop_start iteration=2 pass=2 total_passes=50
+2026-03-28T12:37:41-07:00 loop_stage iteration=2 phase=selection status=ok note=story_story:electron-scaffold
+2026-03-28T12:37:41-07:00 loop_stage iteration=2 phase=execution status=start note=agent_pass_started
+2026-03-28T12:41:49-07:00 loop_stage iteration=2 phase=execution status=ok note=agent_pass_finished duration_seconds=248.200
+2026-03-28T12:41:49-07:00 loop_stage iteration=2 phase=repair status=start note=normalizing_state
+2026-03-28T12:41:49-07:00 loop_stage iteration=2 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T12:41:49-07:00 loop_stage iteration=2 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T12:41:49-07:00 loop_stage iteration=2 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T12:41:49-07:00 iteration 2 story=story:sqlite-schema-and-db done=false contract=0.067 pressure=0.192 remaining=0.524 divergence=0.313 stable_candidate=true
+2026-03-28T12:41:50-07:00 loop_stage iteration=2 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T12:41:50-07:00 loop_end iteration=2 pass=2 total_passes=50 duration_seconds=249.100 result=continued story=story:electron-scaffold
+2026-03-28T12:41:50-07:00 loop_stage iteration=3 phase=preflight status=start note=refreshing_state
+2026-03-28T12:41:50-07:00 loop_stage iteration=3 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T12:41:50-07:00 loop_start iteration=3 pass=3 total_passes=50
+2026-03-28T12:41:50-07:00 loop_stage iteration=3 phase=selection status=ok note=story_story:sqlite-schema-and-db
+2026-03-28T12:41:50-07:00 loop_stage iteration=3 phase=execution status=start note=agent_pass_started
+2026-03-28T12:47:15-07:00 loop_stage iteration=3 phase=execution status=ok note=agent_pass_finished duration_seconds=324.400
+2026-03-28T12:47:15-07:00 loop_stage iteration=3 phase=repair status=start note=normalizing_state
+2026-03-28T12:47:15-07:00 loop_stage iteration=3 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T12:47:15-07:00 loop_stage iteration=3 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T12:47:15-07:00 loop_stage iteration=3 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T12:47:15-07:00 iteration 3 story=story:tray-and-context-studio-shell done=false contract=0.152 pressure=0.193 remaining=0.527 divergence=0.292 stable_candidate=true
+2026-03-28T12:47:15-07:00 loop_stage iteration=3 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T12:47:15-07:00 loop_end iteration=3 pass=3 total_passes=50 duration_seconds=325.400 result=continued story=story:sqlite-schema-and-db
+2026-03-28T12:47:15-07:00 loop_stage iteration=4 phase=preflight status=start note=refreshing_state
+2026-03-28T12:47:15-07:00 loop_stage iteration=4 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T12:47:15-07:00 loop_start iteration=4 pass=4 total_passes=50
+2026-03-28T12:47:15-07:00 loop_stage iteration=4 phase=selection status=ok note=story_story:tray-and-context-studio-shell
+2026-03-28T12:47:15-07:00 loop_stage iteration=4 phase=execution status=start note=agent_pass_started
+2026-03-28T12:53:11-07:00 loop_stage iteration=4 phase=execution status=ok note=agent_pass_finished duration_seconds=355.200
+2026-03-28T12:53:11-07:00 loop_stage iteration=4 phase=repair status=start note=normalizing_state
+2026-03-28T12:53:11-07:00 loop_stage iteration=4 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T12:53:11-07:00 loop_stage iteration=4 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T12:53:11-07:00 loop_stage iteration=4 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T12:53:11-07:00 iteration 4 story=story:onboarding-flow done=false contract=0.233 pressure=0.193 remaining=0.530 divergence=0.272 stable_candidate=true
+2026-03-28T12:53:11-07:00 loop_stage iteration=4 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T12:53:11-07:00 loop_end iteration=4 pass=4 total_passes=50 duration_seconds=356.100 result=continued story=story:tray-and-context-studio-shell
+2026-03-28T12:53:11-07:00 loop_stage iteration=5 phase=preflight status=start note=refreshing_state
+2026-03-28T12:53:12-07:00 loop_stage iteration=5 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T12:53:12-07:00 loop_start iteration=5 pass=5 total_passes=50
+2026-03-28T12:53:12-07:00 loop_stage iteration=5 phase=selection status=ok note=story_story:onboarding-flow
+2026-03-28T12:53:12-07:00 loop_stage iteration=5 phase=execution status=start note=agent_pass_started
+2026-03-28T13:00:15-07:00 loop_stage iteration=5 phase=execution status=ok note=agent_pass_finished duration_seconds=423.100
+2026-03-28T13:00:15-07:00 loop_stage iteration=5 phase=repair status=start note=normalizing_state
+2026-03-28T13:00:15-07:00 loop_stage iteration=5 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T13:00:15-07:00 loop_stage iteration=5 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T13:00:15-07:00 loop_stage iteration=5 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T13:00:15-07:00 iteration 5 story=story:interview-chat-ui done=false contract=0.286 pressure=0.194 remaining=0.532 divergence=0.259 stable_candidate=true
+2026-03-28T13:00:15-07:00 loop_stage iteration=5 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T13:00:15-07:00 loop_end iteration=5 pass=5 total_passes=50 duration_seconds=424.100 result=continued story=story:onboarding-flow
+2026-03-28T13:00:16-07:00 loop_stage iteration=6 phase=preflight status=start note=refreshing_state
+2026-03-28T13:00:16-07:00 loop_stage iteration=6 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T13:00:16-07:00 loop_start iteration=6 pass=6 total_passes=50
+2026-03-28T13:00:16-07:00 loop_stage iteration=6 phase=selection status=ok note=story_story:interview-chat-ui
+2026-03-28T13:00:16-07:00 loop_stage iteration=6 phase=execution status=start note=agent_pass_started
+2026-03-28T13:07:04-07:00 loop_stage iteration=6 phase=execution status=ok note=agent_pass_finished duration_seconds=408.200
+2026-03-28T13:07:04-07:00 loop_stage iteration=6 phase=repair status=start note=normalizing_state
+2026-03-28T13:07:04-07:00 loop_stage iteration=6 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T13:07:04-07:00 loop_stage iteration=6 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T13:07:05-07:00 loop_stage iteration=6 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T13:07:05-07:00 iteration 6 story=story:interview-ai-turns done=false contract=0.314 pressure=0.194 remaining=0.533 divergence=0.251 stable_candidate=true
+2026-03-28T13:07:05-07:00 loop_stage iteration=6 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T13:07:05-07:00 loop_end iteration=6 pass=6 total_passes=50 duration_seconds=409.200 result=continued story=story:interview-chat-ui
+2026-03-28T13:07:05-07:00 loop_stage iteration=7 phase=preflight status=start note=refreshing_state
+2026-03-28T13:07:05-07:00 loop_stage iteration=7 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T13:07:05-07:00 loop_start iteration=7 pass=7 total_passes=50
+2026-03-28T13:07:05-07:00 loop_stage iteration=7 phase=selection status=ok note=story_story:interview-ai-turns
+2026-03-28T13:07:05-07:00 loop_stage iteration=7 phase=execution status=start note=agent_pass_started
+2026-03-28T13:16:01-07:00 loop_stage iteration=7 phase=execution status=ok note=agent_pass_finished duration_seconds=536.200
+2026-03-28T13:16:02-07:00 loop_stage iteration=7 phase=repair status=start note=normalizing_state
+2026-03-28T13:16:02-07:00 loop_stage iteration=7 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T13:16:02-07:00 loop_stage iteration=7 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T13:16:02-07:00 loop_stage iteration=7 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T13:16:02-07:00 iteration 7 story=story:context-synthesis done=false contract=0.371 pressure=0.194 remaining=0.535 divergence=0.237 stable_candidate=true
+2026-03-28T13:16:02-07:00 loop_stage iteration=7 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T13:16:02-07:00 loop_end iteration=7 pass=7 total_passes=50 duration_seconds=537.200 result=continued story=story:interview-ai-turns
+2026-03-28T13:16:02-07:00 loop_stage iteration=8 phase=preflight status=start note=refreshing_state
+2026-03-28T13:16:02-07:00 loop_stage iteration=8 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T13:16:02-07:00 loop_start iteration=8 pass=8 total_passes=50
+2026-03-28T13:16:02-07:00 loop_stage iteration=8 phase=selection status=ok note=story_story:context-synthesis
+2026-03-28T13:16:02-07:00 loop_stage iteration=8 phase=execution status=start note=agent_pass_started
+2026-03-28T13:25:44-07:00 loop_stage iteration=8 phase=execution status=ok note=agent_pass_finished duration_seconds=581.500
+2026-03-28T13:25:44-07:00 loop_stage iteration=8 phase=repair status=start note=normalizing_state
+2026-03-28T13:25:44-07:00 loop_stage iteration=8 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T13:25:44-07:00 loop_stage iteration=8 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T13:25:44-07:00 loop_stage iteration=8 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T13:25:44-07:00 iteration 8 story=story:context-preview-card done=false contract=0.457 pressure=0.195 remaining=0.538 divergence=0.216 stable_candidate=false
+2026-03-28T13:25:45-07:00 loop_stage iteration=8 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T13:25:45-07:00 loop_end iteration=8 pass=8 total_passes=50 duration_seconds=582.500 result=continued story=story:context-synthesis
+2026-03-28T13:25:45-07:00 loop_stage iteration=9 phase=preflight status=start note=refreshing_state
+2026-03-28T13:25:45-07:00 loop_stage iteration=9 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T13:25:45-07:00 loop_start iteration=9 pass=9 total_passes=50
+2026-03-28T13:25:45-07:00 loop_stage iteration=9 phase=selection status=ok note=story_story:context-preview-card
+2026-03-28T13:25:45-07:00 loop_stage iteration=9 phase=execution status=start note=agent_pass_started
+2026-03-28T13:30:44-07:00 loop_stage iteration=9 phase=execution status=ok note=agent_pass_finished duration_seconds=298.400
+2026-03-28T13:30:44-07:00 loop_stage iteration=9 phase=repair status=start note=normalizing_state
+2026-03-28T13:30:44-07:00 loop_stage iteration=9 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T13:30:44-07:00 loop_stage iteration=9 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T13:30:44-07:00 loop_stage iteration=9 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T13:30:44-07:00 iteration 9 story=story:global-shortcut-registration done=false contract=0.514 pressure=0.195 remaining=0.541 divergence=0.201 stable_candidate=false
+2026-03-28T13:30:44-07:00 loop_stage iteration=9 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T13:30:44-07:00 loop_end iteration=9 pass=9 total_passes=50 duration_seconds=299.300 result=continued story=story:context-preview-card
+2026-03-28T13:30:44-07:00 loop_stage iteration=10 phase=preflight status=start note=refreshing_state
+2026-03-28T13:30:44-07:00 loop_stage iteration=10 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T13:30:44-07:00 loop_start iteration=10 pass=10 total_passes=50
+2026-03-28T13:30:44-07:00 loop_stage iteration=10 phase=selection status=ok note=story_story:global-shortcut-registration
+2026-03-28T13:30:45-07:00 loop_stage iteration=10 phase=execution status=start note=agent_pass_started
+2026-03-28T13:37:11-07:00 loop_stage iteration=10 phase=execution status=ok note=agent_pass_finished duration_seconds=386.100
+2026-03-28T13:37:11-07:00 loop_stage iteration=10 phase=repair status=start note=normalizing_state
+2026-03-28T13:37:11-07:00 loop_stage iteration=10 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T13:37:11-07:00 loop_stage iteration=10 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T13:37:11-07:00 loop_stage iteration=10 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T13:37:11-07:00 iteration 10 story=story:overlay-window-and-context-selector done=false contract=0.638 pressure=0.197 remaining=0.531 divergence=0.170 stable_candidate=false
+2026-03-28T13:37:11-07:00 loop_stage iteration=10 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T13:37:11-07:00 loop_end iteration=10 pass=10 total_passes=50 duration_seconds=387.100 result=continued story=story:global-shortcut-registration
+2026-03-28T13:37:11-07:00 loop_stage iteration=11 phase=preflight status=start note=refreshing_state
+2026-03-28T13:37:12-07:00 loop_stage iteration=11 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T13:37:12-07:00 loop_start iteration=11 pass=11 total_passes=50
+2026-03-28T13:37:12-07:00 loop_stage iteration=11 phase=selection status=ok note=story_story:overlay-window-and-context-selector
+2026-03-28T13:37:12-07:00 loop_stage iteration=11 phase=execution status=start note=agent_pass_started
+2026-03-28T13:44:00-07:00 loop_stage iteration=11 phase=execution status=ok note=agent_pass_finished duration_seconds=408.600
+2026-03-28T13:44:00-07:00 loop_stage iteration=11 phase=repair status=start note=normalizing_state
+2026-03-28T13:44:00-07:00 loop_stage iteration=11 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T13:44:01-07:00 loop_stage iteration=11 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T13:44:01-07:00 loop_stage iteration=11 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T13:44:01-07:00 iteration 11 story=story:explore-clipboard-preservation done=false contract=0.638 pressure=0.196 remaining=0.333 divergence=0.170 stable_candidate=false
+2026-03-28T13:44:01-07:00 loop_stage iteration=11 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T13:44:01-07:00 loop_end iteration=11 pass=11 total_passes=50 duration_seconds=409.600 result=continued story=story:overlay-window-and-context-selector
+2026-03-28T13:44:01-07:00 loop_stage iteration=12 phase=preflight status=start note=refreshing_state
+2026-03-28T13:44:01-07:00 loop_stage iteration=12 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T13:44:01-07:00 loop_start iteration=12 pass=12 total_passes=50
+2026-03-28T13:44:01-07:00 loop_stage iteration=12 phase=selection status=ok note=story_story:explore-clipboard-preservation
+2026-03-28T13:44:01-07:00 loop_stage iteration=12 phase=execution status=start note=agent_pass_started
+2026-03-28T13:48:28-07:00 loop_stage iteration=12 phase=execution status=ok note=agent_pass_finished duration_seconds=266.500
+2026-03-28T13:48:28-07:00 loop_stage iteration=12 phase=repair status=start note=normalizing_state
+2026-03-28T13:48:28-07:00 loop_stage iteration=12 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T13:48:28-07:00 loop_stage iteration=12 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T13:48:28-07:00 loop_stage iteration=12 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T13:48:28-07:00 iteration 12 story=story:explore-context-memory-cache done=false contract=0.648 pressure=0.138 remaining=0.138 divergence=0.168 stable_candidate=false
+2026-03-28T13:48:29-07:00 loop_stage iteration=12 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T13:48:29-07:00 loop_end iteration=12 pass=12 total_passes=50 duration_seconds=267.600 result=continued story=story:explore-clipboard-preservation
+2026-03-28T13:48:29-07:00 loop_stage iteration=13 phase=preflight status=start note=refreshing_state
+2026-03-28T13:48:29-07:00 loop_stage iteration=13 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T13:48:29-07:00 loop_start iteration=13 pass=13 total_passes=50
+2026-03-28T13:48:29-07:00 loop_stage iteration=13 phase=selection status=ok note=story_story:explore-context-memory-cache
+2026-03-28T13:48:29-07:00 loop_stage iteration=13 phase=execution status=start note=agent_pass_started
+2026-03-28T13:56:30-07:00 loop_stage iteration=13 phase=execution status=ok note=agent_pass_finished duration_seconds=481.100
+2026-03-28T13:56:30-07:00 loop_stage iteration=13 phase=repair status=start note=normalizing_state
+2026-03-28T13:56:30-07:00 loop_stage iteration=13 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T13:56:31-07:00 loop_stage iteration=13 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T13:56:31-07:00 loop_stage iteration=13 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T13:56:31-07:00 iteration 13 story=story:overlay-prompt-and-generation done=false contract=0.743 pressure=0.139 remaining=0.139 divergence=0.144 stable_candidate=false
+2026-03-28T13:56:31-07:00 loop_stage iteration=13 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T13:56:31-07:00 loop_end iteration=13 pass=13 total_passes=50 duration_seconds=482.200 result=continued story=story:explore-context-memory-cache
+2026-03-28T13:56:31-07:00 loop_stage iteration=14 phase=preflight status=start note=refreshing_state
+2026-03-28T13:56:31-07:00 loop_stage iteration=14 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T13:56:31-07:00 loop_start iteration=14 pass=14 total_passes=50
+2026-03-28T13:56:31-07:00 loop_stage iteration=14 phase=selection status=ok note=story_story:overlay-prompt-and-generation
+2026-03-28T13:56:31-07:00 loop_stage iteration=14 phase=execution status=start note=agent_pass_started
+2026-03-28T14:04:24-07:00 loop_stage iteration=14 phase=execution status=ok note=agent_pass_finished duration_seconds=472.300
+2026-03-28T14:04:24-07:00 loop_stage iteration=14 phase=repair status=start note=normalizing_state
+2026-03-28T14:04:24-07:00 loop_stage iteration=14 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T14:04:24-07:00 loop_stage iteration=14 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T14:04:24-07:00 loop_stage iteration=14 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T14:04:24-07:00 iteration 14 story=story:text-injection done=false contract=0.810 pressure=0.141 remaining=0.141 divergence=0.128 stable_candidate=false
+2026-03-28T14:04:24-07:00 loop_stage iteration=14 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T14:04:24-07:00 loop_end iteration=14 pass=14 total_passes=50 duration_seconds=473.400 result=continued story=story:overlay-prompt-and-generation
+2026-03-28T14:04:24-07:00 loop_stage iteration=15 phase=preflight status=start note=refreshing_state
+2026-03-28T14:04:25-07:00 loop_stage iteration=15 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T14:04:25-07:00 loop_start iteration=15 pass=15 total_passes=50
+2026-03-28T14:04:25-07:00 loop_stage iteration=15 phase=selection status=ok note=story_story:text-injection
+2026-03-28T14:04:25-07:00 loop_stage iteration=15 phase=execution status=start note=agent_pass_started
+2026-03-28T14:11:12-07:00 loop_stage iteration=15 phase=execution status=ok note=agent_pass_finished duration_seconds=407.500
+2026-03-28T14:11:12-07:00 loop_stage iteration=15 phase=repair status=start note=normalizing_state
+2026-03-28T14:11:13-07:00 loop_stage iteration=15 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T14:11:13-07:00 loop_stage iteration=15 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T14:11:13-07:00 loop_stage iteration=15 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T14:11:13-07:00 iteration 15 story=story:overlay-post-insertion done=false contract=0.867 pressure=0.150 remaining=0.150 divergence=0.113 stable_candidate=false
+2026-03-28T14:11:13-07:00 loop_stage iteration=15 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T14:11:13-07:00 loop_end iteration=15 pass=15 total_passes=50 duration_seconds=408.600 result=continued story=story:text-injection
+2026-03-28T14:11:13-07:00 loop_stage iteration=16 phase=preflight status=start note=refreshing_state
+2026-03-28T14:11:13-07:00 loop_stage iteration=16 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T14:11:13-07:00 loop_start iteration=16 pass=16 total_passes=50
+2026-03-28T14:11:13-07:00 loop_stage iteration=16 phase=selection status=ok note=story_story:overlay-post-insertion
+2026-03-28T14:11:13-07:00 loop_stage iteration=16 phase=execution status=start note=agent_pass_started
+2026-03-28T14:16:45-07:00 loop_stage iteration=16 phase=execution status=ok note=agent_pass_finished duration_seconds=331.900
+2026-03-28T14:16:45-07:00 loop_stage iteration=16 phase=repair status=start note=normalizing_state
+2026-03-28T14:16:46-07:00 loop_stage iteration=16 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T14:16:46-07:00 loop_stage iteration=16 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T14:16:46-07:00 loop_stage iteration=16 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T14:16:46-07:00 iteration 16 story=story:settings-api-key done=false contract=0.905 pressure=0.150 remaining=0.150 divergence=0.104 stable_candidate=false
+2026-03-28T14:16:46-07:00 loop_stage iteration=16 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T14:16:46-07:00 loop_end iteration=16 pass=16 total_passes=50 duration_seconds=333.000 result=continued story=story:overlay-post-insertion
+2026-03-28T14:16:46-07:00 loop_stage iteration=17 phase=preflight status=start note=refreshing_state
+2026-03-28T14:16:46-07:00 loop_stage iteration=17 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T14:16:46-07:00 loop_start iteration=17 pass=17 total_passes=50
+2026-03-28T14:16:46-07:00 loop_stage iteration=17 phase=selection status=ok note=story_story:settings-api-key
+2026-03-28T14:16:46-07:00 loop_stage iteration=17 phase=execution status=start note=agent_pass_started
+2026-03-28T14:23:49-07:00 loop_stage iteration=17 phase=execution status=ok note=agent_pass_finished duration_seconds=422.500
+2026-03-28T14:23:49-07:00 loop_stage iteration=17 phase=repair status=start note=normalizing_state
+2026-03-28T14:23:49-07:00 loop_stage iteration=17 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T14:23:49-07:00 loop_stage iteration=17 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T14:23:49-07:00 loop_stage iteration=17 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T14:23:49-07:00 iteration 17 story=story:design-tokens-and-polish done=false contract=0.962 pressure=0.150 remaining=0.150 divergence=0.090 stable_candidate=false
+2026-03-28T14:23:50-07:00 loop_stage iteration=17 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T14:23:50-07:00 loop_end iteration=17 pass=17 total_passes=50 duration_seconds=423.600 result=continued story=story:settings-api-key
+2026-03-28T14:23:50-07:00 loop_stage iteration=18 phase=preflight status=start note=refreshing_state
+2026-03-28T14:23:50-07:00 loop_stage iteration=18 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T14:23:50-07:00 loop_start iteration=18 pass=18 total_passes=50
+2026-03-28T14:23:50-07:00 loop_stage iteration=18 phase=selection status=ok note=story_story:design-tokens-and-polish
+2026-03-28T14:23:50-07:00 loop_stage iteration=18 phase=execution status=start note=agent_pass_started
+2026-03-28T14:31:32-07:00 loop_stage iteration=18 phase=execution status=ok note=agent_pass_finished duration_seconds=461.900
+2026-03-28T14:31:32-07:00 loop_stage iteration=18 phase=repair status=start note=normalizing_state
+2026-03-28T14:31:32-07:00 loop_stage iteration=18 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T14:31:32-07:00 loop_stage iteration=18 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T14:31:33-07:00 loop_stage iteration=18 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T14:31:33-07:00 iteration 18 story=- Track: stability done=false contract=0.976 pressure=0.611 remaining=1.204 divergence=0.086 stable_candidate=false
+2026-03-28T14:31:33-07:00 loop_stage iteration=18 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T14:31:33-07:00 loop_end iteration=18 pass=18 total_passes=50 duration_seconds=463.000 result=continued story=story:design-tokens-and-polish
+2026-03-28T14:31:33-07:00 loop_stage iteration=19 phase=preflight status=start note=refreshing_state
+2026-03-28T14:31:33-07:00 loop_stage iteration=19 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T14:31:33-07:00 loop_start iteration=19 pass=19 total_passes=50
+2026-03-28T14:31:33-07:00 loop_stage iteration=19 phase=execution status=start note=agent_pass_started
+2026-03-28T14:34:05-07:00 loop_stage iteration=19 phase=execution status=ok note=agent_pass_finished duration_seconds=151.500
+2026-03-28T14:34:05-07:00 loop_stage iteration=19 phase=repair status=start note=normalizing_state
+2026-03-28T14:34:05-07:00 loop_stage iteration=19 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T14:34:05-07:00 loop_stage iteration=19 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T14:34:05-07:00 loop_stage iteration=19 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T14:34:05-07:00 iteration 19 story=- Track: stability done=false contract=0.976 pressure=0.150 remaining=0.150 divergence=0.086 stable_candidate=true
+2026-03-28T14:34:05-07:00 loop_stage iteration=19 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T14:34:05-07:00 loop_end iteration=19 pass=19 total_passes=50 duration_seconds=152.500 result=continued
+2026-03-28T14:34:05-07:00 loop_stage iteration=20 phase=preflight status=start note=refreshing_state
+2026-03-28T14:34:06-07:00 loop_stage iteration=20 phase=preflight status=ok note=state_ready duration_seconds=0.200
+2026-03-28T14:34:06-07:00 loop_start iteration=20 pass=20 total_passes=50
+2026-03-28T14:34:06-07:00 loop_stage iteration=20 phase=execution status=start note=agent_pass_started
+2026-03-28T14:36:01-07:00 loop_stage iteration=20 phase=execution status=ok note=agent_pass_finished duration_seconds=115.600
+2026-03-28T14:36:01-07:00 loop_stage iteration=20 phase=repair status=start note=normalizing_state
+2026-03-28T14:36:02-07:00 loop_stage iteration=20 phase=repair status=ok note=state_normalized duration_seconds=0.100
+2026-03-28T14:36:02-07:00 loop_stage iteration=20 phase=validation status=ok note=state_valid duration_seconds=0.100
+2026-03-28T14:36:02-07:00 loop_stage iteration=20 phase=evaluator status=ok note=live_metrics_refreshed duration_seconds=0.100
+2026-03-28T14:36:02-07:00 iteration 20 story=- Track: stability done=false contract=0.976 pressure=0.150 remaining=0.150 divergence=0.086 stable_candidate=false
+2026-03-28T14:36:02-07:00 loop_stage iteration=20 phase=progress status=ok note=checkpoint_recorded duration_seconds=0.100
+2026-03-28T14:36:02-07:00 loop_end iteration=20 pass=20 total_passes=50 duration_seconds=116.500 result=complete

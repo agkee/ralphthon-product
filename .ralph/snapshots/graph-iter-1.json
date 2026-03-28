@@ -1,0 +1,299 @@
+{
+  "iteration": 1,
+  "story_id": "story:electron-scaffold",
+  "timestamp": "2026-03-28T12:37:40",
+  "nodes": [
+    {
+      "id": "goal:invoke-loop",
+      "kind": "goal",
+      "notes": "The P0 demo moment: shortcut \u2192 select \u2192 prompt \u2192 text at cursor in one unbroken motion. This is the Building Toward statement itself.",
+      "reason": ""
+    },
+    {
+      "id": "goal:context-quality",
+      "kind": "goal",
+      "notes": "Interview extracts how the user thinks and communicates. Synthesis produces a context block that noticeably shapes generated output vs generic AI.",
+      "reason": ""
+    },
+    {
+      "id": "goal:context-creation-flow",
+      "kind": "goal",
+      "notes": "Complete interview \u2192 synthesis \u2192 preview \u2192 save flow. The second demo moment \u2014 walk someone through creating a context.",
+      "reason": ""
+    },
+    {
+      "id": "goal:hackathon-demo-ready",
+      "kind": "goal",
+      "notes": "Product is demo-ready for science-fair format. Quick Invoke live demo, contrast with ChatGPT, context creation walkthrough.",
+      "reason": ""
+    },
+    {
+      "id": "constraint:no-auth",
+      "kind": "constraint",
+      "notes": "Single-user, single-device, no authentication. All data local.",
+      "reason": ""
+    },
+    {
+      "id": "constraint:electron-only",
+      "kind": "constraint",
+      "notes": "Electron + React + TypeScript. No Tauri, no Swift, no web-only.",
+      "reason": ""
+    },
+    {
+      "id": "constraint:openai-only",
+      "kind": "constraint",
+      "notes": "OpenAI API only. gpt-5.4 for interview/synthesis, gpt-5.4-mini for generation.",
+      "reason": ""
+    },
+    {
+      "id": "constraint:no-e2e-tests",
+      "kind": "constraint",
+      "notes": "Vitest only. No E2E/Playwright/Cypress in V1.",
+      "reason": ""
+    },
+    {
+      "id": "obs:greenfield-repo",
+      "kind": "observation",
+      "notes": "No code exists. The entire stack must be scaffolded from scratch \u2014 Electron, React, TypeScript, build pipeline, native module handling. This is the largest single risk to timeline.",
+      "reason": ""
+    },
+    {
+      "id": "obs:native-module-fragility",
+      "kind": "observation",
+      "notes": "better-sqlite3 and keytar are native Node modules requiring electron-rebuild. The PRD explicitly warns about UNLOADABLE_DEPENDENCY errors if not externalized from Vite bundle. Build verification is a hard gate.",
+      "reason": ""
+    },
+    {
+      "id": "obs:text-injection-hardest-problem",
+      "kind": "observation",
+      "notes": "FR-7 is the P0 technical challenge. AppleScript paste simulation is fragile across apps. Focus restoration has race conditions. Accessibility permission is required. The PRD marks this as P0 \u2014 Must Work. Failure here collapses the thesis.",
+      "reason": ""
+    },
+    {
+      "id": "obs:overlay-pre-creation-required",
+      "kind": "observation",
+      "notes": "Building Toward Analysis: overlay must be pre-created and hidden, not instantiated on demand. Electron BrowserWindow creation takes 100-300ms \u2014 budget-busting for the 200ms target.",
+      "reason": ""
+    },
+    {
+      "id": "obs:context-preview-is-screenshot-moment",
+      "kind": "observation",
+      "notes": "PRD explicitly calls the context preview card \"the most designed moment in the app\" and \"the screenshot moment.\" This is the proof-of-quality artifact that makes users trust the system extracted something real.",
+      "reason": ""
+    },
+    {
+      "id": "obs:agent-prompt-is-ai-behavior-source",
+      "kind": "observation",
+      "notes": "agent-prompt.md defines all AI system prompts, output contracts, and quality criteria. Implementation must load prompts from this file, not inline them.",
+      "reason": ""
+    },
+    {
+      "id": "obs:pnpm10-build-approval",
+      "kind": "observation",
+      "notes": "pnpm 10 blocks native module build scripts by default. Must configure `pnpm.onlyBuiltDependencies` in package.json to allow better-sqlite3, keytar, electron, esbuild, @biomejs/biome to build. reason=Discovered during scaffold when electron-rebuild and native modules silently failed without approved builds. Connects to obs:native-module-fragility.",
+      "reason": ""
+    },
+    {
+      "id": "opp:clipboard-preservation",
+      "kind": "opportunity",
+      "notes": "active",
+      "expected_value": 0.0,
+      "confidence": 0.3,
+      "relevance": 0.8,
+      "impact": 0.5,
+      "live_value": 0.195,
+      "serves_building_toward": "The Analysis identifies clipboard corruption as a trust-breaking side effect of the invoke loop. Preserving clipboard removes a hidden friction source that would cause users to distrust or avoid the shortcut."
+    },
+    {
+      "id": "opp:context-memory-cache",
+      "kind": "opportunity",
+      "notes": "active",
+      "expected_value": 0.0,
+      "confidence": 0.3,
+      "relevance": 0.7,
+      "impact": 0.6,
+      "live_value": 0.19499999999999998,
+      "serves_building_toward": "The Analysis identifies SQLite read latency as load-bearing for overlay appearance speed. Caching contexts in main process memory eliminates the IPC+DB round-trip that would cause empty-then-fill flash, directly enabling the 200ms target."
+    },
+    {
+      "id": "opp:zero-context-shortcut-handling",
+      "kind": "opportunity",
+      "notes": "active",
+      "expected_value": 0.0,
+      "confidence": 0.3,
+      "relevance": 0.6,
+      "impact": 0.4,
+      "live_value": 0.15,
+      "serves_building_toward": "The Analysis notes the PRD doesn't specify what happens when a user with zero contexts hits the shortcut. An empty overlay is a first-impression failure for the invoke loop. Handling this gracefully (redirect to context creation or disable shortcut) prevents the worst possible first experience."
+    }
+  ],
+  "edges": [],
+  "opportunities": [
+    {
+      "id": "opp:clipboard-preservation",
+      "status": "active",
+      "relevance": 0.8,
+      "impact": 0.5,
+      "expected_value": 0.0,
+      "confidence": 0.3,
+      "live_value": 0.195,
+      "serves_building_toward": "The Analysis identifies clipboard corruption as a trust-breaking side effect of the invoke loop. Preserving clipboard removes a hidden friction source that would cause users to distrust or avoid the shortcut."
+    },
+    {
+      "id": "opp:context-memory-cache",
+      "status": "active",
+      "relevance": 0.7,
+      "impact": 0.6,
+      "expected_value": 0.0,
+      "confidence": 0.3,
+      "live_value": 0.19499999999999998,
+      "serves_building_toward": "The Analysis identifies SQLite read latency as load-bearing for overlay appearance speed. Caching contexts in main process memory eliminates the IPC+DB round-trip that would cause empty-then-fill flash, directly enabling the 200ms target."
+    },
+    {
+      "id": "opp:zero-context-shortcut-handling",
+      "status": "active",
+      "relevance": 0.6,
+      "impact": 0.4,
+      "expected_value": 0.0,
+      "confidence": 0.3,
+      "live_value": 0.15,
+      "serves_building_toward": "The Analysis notes the PRD doesn't specify what happens when a user with zero contexts hits the shortcut. An empty overlay is a first-impression failure for the invoke loop. Handling this gracefully (redirect to context creation or disable shortcut) prevents the worst possible first experience."
+    }
+  ],
+  "promoted": [],
+  "snapshot": {
+    "iteration": 1,
+    "graph_delta_summary": "Scaffold complete. pnpm 10 build-script approval is a notable setup step. Native modules (better-sqlite3, keytar) rebuild successfully via electron-rebuild postinstall. Added obs:pnpm10-build-approval.; compacted to <= 20 nodes, <= 30 edges, <= 5 active opportunities",
+    "new_nodes": 1,
+    "new_edges": 0
+  },
+  "stats": {
+    "node_count": 18,
+    "edge_count": 0,
+    "active_opportunity_count": 3,
+    "frontier_pressure": 0.195,
+    "remaining_graph_value": 0.54,
+    "top_opportunity": "opp:clipboard-preservation"
+  },
+  "tasks": [
+    {
+      "task_id": "story:electron-scaffold",
+      "track": "commitment",
+      "status": "done",
+      "priority": 1.0,
+      "title": "Electron + React + TypeScript project scaffold with build pipeline"
+    },
+    {
+      "task_id": "story:sqlite-schema-and-db",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 2.0,
+      "title": "SQLite database with schema, migrations, and WAL mode"
+    },
+    {
+      "task_id": "story:tray-and-context-studio-shell",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 3.0,
+      "title": "Menu bar tray icon and Context Studio main window shell"
+    },
+    {
+      "task_id": "story:onboarding-flow",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 4.0,
+      "title": "First-launch onboarding: welcome, API key, accessibility, first context"
+    },
+    {
+      "task_id": "story:interview-chat-ui",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 5.0,
+      "title": "Interview chat interface with one-question-at-a-time flow"
+    },
+    {
+      "task_id": "story:interview-ai-turns",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 6.0,
+      "title": "OpenAI integration for interview turn generation"
+    },
+    {
+      "task_id": "story:context-synthesis",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 7.0,
+      "title": "Context synthesis from interview transcript"
+    },
+    {
+      "task_id": "story:context-preview-card",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 8.0,
+      "title": "Context preview card with progressive disclosure"
+    },
+    {
+      "task_id": "story:global-shortcut-registration",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 9.0,
+      "title": "Global keyboard shortcut Cmd+Shift+8 registration"
+    },
+    {
+      "task_id": "story:overlay-window-and-context-selector",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 10.0,
+      "title": "Quick Invoke overlay window with context selector"
+    },
+    {
+      "task_id": "story:overlay-prompt-and-generation",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 11.0,
+      "title": "Prompt input and streaming text generation in overlay"
+    },
+    {
+      "task_id": "story:text-injection",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 12.0,
+      "title": "Text injection at cursor via focus restore + paste simulation"
+    },
+    {
+      "task_id": "story:overlay-post-insertion",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 13.0,
+      "title": "Post-insertion confirmation with Back and Done"
+    },
+    {
+      "task_id": "story:settings-api-key",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 14.0,
+      "title": "Settings view with API key management"
+    },
+    {
+      "task_id": "story:design-tokens-and-polish",
+      "track": "commitment",
+      "status": "pending",
+      "priority": 15.0,
+      "title": "Design tokens, typography, color system, and visual polish pass"
+    },
+    {
+      "task_id": "story:explore-clipboard-preservation",
+      "track": "exploration",
+      "status": "pending",
+      "priority": 1.0,
+      "title": "Explore preserving user clipboard across text injection"
+    },
+    {
+      "task_id": "story:explore-context-memory-cache",
+      "track": "exploration",
+      "status": "pending",
+      "priority": 1.0,
+      "title": "Explore in-memory context caching for <200ms overlay render"
+    }
+  ]
+}

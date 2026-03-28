@@ -1,0 +1,51 @@
+{
+	"name": "asterisk",
+	"version": "0.1.0",
+	"private": true,
+	"main": "dist-electron/main.js",
+	"scripts": {
+		"dev": "vite",
+		"build:vite": "tsc -p tsconfig.electron.json && vite build",
+		"build": "pnpm build:vite && electron-builder",
+		"postinstall": "electron-rebuild",
+		"test": "vitest run",
+		"lint": "biome check .",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"better-sqlite3": "^11.7.0",
+		"framer-motion": "^11.15.0",
+		"keytar": "^7.9.0",
+		"openai": "^4.77.0",
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1"
+	},
+	"pnpm": {
+		"onlyBuiltDependencies": [
+			"@biomejs/biome",
+			"better-sqlite3",
+			"electron",
+			"esbuild",
+			"keytar"
+		]
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.4",
+		"@electron/rebuild": "^3.7.1",
+		"@testing-library/jest-dom": "^6.6.3",
+		"@testing-library/react": "^16.1.0",
+		"@types/better-sqlite3": "^7.6.12",
+		"@types/react": "^18.3.12",
+		"@types/react-dom": "^18.3.1",
+		"@vitejs/plugin-react": "^4.3.4",
+		"autoprefixer": "^10.4.20",
+		"electron": "^33.2.1",
+		"electron-builder": "^25.1.8",
+		"jsdom": "^25.0.1",
+		"postcss": "^8.4.49",
+		"tailwindcss": "^3.4.17",
+		"typescript": "^5.7.2",
+		"vite": "^6.0.5",
+		"vitest": "^2.1.8"
+	}
+}

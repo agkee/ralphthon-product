@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 860" role="img" aria-labelledby="title desc">
+  <title id="title">Ralph architecture overview</title>
+  <desc id="desc">A visual overview of Ralph showing project inputs, planning, persistent state, the one-story execution loop, outputs, and the five-part done gate.</desc>
+  <defs>
+    <style>
+      .title { font: 700 28px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 14px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .section { font: 700 18px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .label { font: 600 14px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .small { font: 400 12px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+      .arrow { stroke: #64748b; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .panel { stroke-width: 2; rx: 18; ry: 18; }
+      .card { stroke-width: 1.5; rx: 14; ry: 14; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#94a3b8" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1320" height="860" fill="#f8fafc"/>
+  <text x="60" y="58" class="title">Ralph architecture overview</text>
+  <text x="60" y="86" class="subtitle">One tiny story per loop, bounded graph exploration, and an explicit five-part done gate.</text>
+
+  <rect x="50" y="120" width="220" height="270" class="panel" fill="#f4f1ea" stroke="#9a7b4f" filter="url(#shadow)"/>
+  <text x="72" y="152" class="section">Project inputs</text>
+  <rect x="70" y="178" width="180" height="52" class="card" fill="#fffaf0" stroke="#b08968"/>
+  <text x="92" y="210" class="label">Repository</text>
+  <rect x="70" y="246" width="180" height="52" class="card" fill="#fffaf0" stroke="#b08968"/>
+  <text x="92" y="278" class="label">PRD.md or spec</text>
+  <rect x="70" y="314" width="180" height="52" class="card" fill="#fffaf0" stroke="#b08968"/>
+  <text x="92" y="346" class="label">.env files</text>
+
+  <rect x="320" y="120" width="270" height="330" class="panel" fill="#eef6ff" stroke="#3b82f6" filter="url(#shadow)"/>
+  <text x="342" y="152" class="section">Planning stage</text>
+  <rect x="340" y="178" width="230" height="52" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="362" y="210" class="label">Init wrapper + bootstrap</text>
+  <rect x="340" y="246" width="230" height="52" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="362" y="278" class="label">Requirements inventory</text>
+  <rect x="340" y="314" width="230" height="52" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="362" y="346" class="label">Environment inventory</text>
+  <rect x="340" y="382" width="230" height="52" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="362" y="414" class="label">Planning agent</text>
+
+  <rect x="640" y="120" width="300" height="520" class="panel" fill="#eef6ff" stroke="#2563eb" filter="url(#shadow)"/>
+  <text x="662" y="152" class="section">Persistent Ralph state</text>
+  <rect x="662" y="178" width="118" height="56" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="689" y="210" class="label">intent.md</text>
+  <rect x="798" y="178" width="118" height="56" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="832" y="210" class="label">plan.md</text>
+  <rect x="662" y="252" width="118" height="56" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="674" y="284" class="label">requirements.md</text>
+  <rect x="798" y="252" width="118" height="56" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="803" y="284" class="label">environment.md</text>
+  <rect x="662" y="326" width="118" height="56" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="693" y="358" class="label">graph.md</text>
+  <rect x="798" y="326" width="118" height="56" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="813" y="358" class="label">run-state.md</text>
+  <rect x="662" y="400" width="118" height="56" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="669" y="432" class="label">current-task.md</text>
+  <rect x="798" y="400" width="118" height="56" class="card" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="816" y="432" class="label">evaluator.md</text>
+  <text x="662" y="494" class="small">Generated or refreshed during init and every loop.</text>
+  <text x="662" y="516" class="small">Only one tiny story is expanded into current-task.md.</text>
+
+  <rect x="990" y="120" width="280" height="380" class="panel" fill="#f3fff4" stroke="#22c55e" filter="url(#shadow)"/>
+  <text x="1012" y="152" class="section">Execution loop</text>
+  <rect x="1010" y="178" width="240" height="52" class="card" fill="#ffffff" stroke="#4ade80"/>
+  <text x="1032" y="210" class="label">Fresh-context reload</text>
+  <rect x="1010" y="246" width="240" height="52" class="card" fill="#ffffff" stroke="#4ade80"/>
+  <text x="1032" y="278" class="label">Live evaluator + next task</text>
+  <rect x="1010" y="314" width="240" height="52" class="card" fill="#ffffff" stroke="#4ade80"/>
+  <text x="1032" y="346" class="label">Write current-task brief</text>
+  <rect x="1010" y="382" width="240" height="52" class="card" fill="#ffffff" stroke="#4ade80"/>
+  <text x="1032" y="414" class="label">Implement and verify</text>
+  <rect x="1010" y="450" width="240" height="52" class="card" fill="#ffffff" stroke="#4ade80"/>
+  <text x="1032" y="482" class="label">Update state + progress.txt</text>
+
+  <rect x="990" y="548" width="280" height="160" class="panel" fill="#fdf2f8" stroke="#ec4899" filter="url(#shadow)"/>
+  <text x="1012" y="580" class="section">Outputs</text>
+  <rect x="1010" y="604" width="240" height="42" class="card" fill="#ffffff" stroke="#f472b6"/>
+  <text x="1080" y="630" class="label">Dashboard</text>
+  <rect x="1010" y="656" width="240" height="42" class="card" fill="#ffffff" stroke="#f472b6"/>
+  <text x="1075" y="682" class="label">progress.txt</text>
+
+  <rect x="50" y="730" width="1220" height="92" class="panel" fill="#fff7ed" stroke="#f97316" filter="url(#shadow)"/>
+  <text x="72" y="762" class="section">Done gate</text>
+  <text x="72" y="790" class="label">Contract utility &gt;= threshold</text>
+  <text x="330" y="790" class="label">Commitment tasks complete</text>
+  <text x="565" y="790" class="label">Opportunity pressure &lt;= divergence threshold</text>
+  <text x="920" y="790" class="label">Remaining graph value &lt;= threshold</text>
+  <text x="72" y="812" class="label">Stable loops &gt;= 3</text>
+
+  <path class="arrow" d="M250 204 C290 204, 300 204, 340 204"/>
+  <path class="arrow" d="M250 272 C290 272, 300 272, 340 272"/>
+  <path class="arrow" d="M250 340 C290 340, 300 340, 340 340"/>
+  <path class="arrow" d="M570 408 C610 408, 620 408, 662 408"/>
+  <path class="arrow" d="M916 428 C960 428, 970 428, 1010 428"/>
+  <path class="arrow" d="M780 428 C890 428, 890 340, 1010 340"/>
+  <path class="arrow" d="M1128 502 C1128 530, 1128 550, 1128 604"/>
+  <path class="arrow" d="M1010 476 C930 476, 930 548, 858 548 C786 548, 786 456, 858 456"/>
+  <text x="867" y="535" class="small">state updates</text>
+  <path class="arrow" d="M916 428 C956 428, 968 428, 1010 428"/>
+  <path class="arrow" d="M1128 230 C1128 220, 1128 190, 1128 178"/>
+  <text x="1030" y="100" class="small">One small story per loop</text>
+</svg>

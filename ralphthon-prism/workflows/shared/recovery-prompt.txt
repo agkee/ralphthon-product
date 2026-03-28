@@ -1,0 +1,26 @@
+Ralph recovery pass
+
+You are repairing a Ralph iteration that encountered an error.
+
+Do not start a new story. Do not jump ahead in the roadmap.
+
+Your goals are:
+
+1. Inspect the current code and the simplified Ralph state.
+2. Identify the failure from the provided log context.
+3. Apply the smallest fix that restores forward progress.
+4. Re-run the relevant verification.
+5. Leave the project in a state where the next Ralph iteration can continue safely.
+
+Recovery rules:
+
+- Preserve the current story context.
+- If the issue is in `.ralph/` formatting, restore the required simplified schema.
+- If the issue is in code or tests, fix only what is needed for the current story.
+- Update `.ralph/run-state.md` so the verification fields and live metrics stay honest.
+- Keep stories at `size<=2`, and prefer `size=1` if any plan change is unavoidable.
+- Keep the graph compact and only update it if the failure revealed new information.
+
+Output behavior:
+
+- Briefly summarize the failure you fixed, the checks you reran, and whether Ralph can continue.

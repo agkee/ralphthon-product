@@ -1,0 +1,46 @@
+Ralph Phase 1: Infer strategic intent options
+
+You are reading a PRD to propose strategic goal options. You will NOT plan stories or seed the graph. You will ONLY propose options for the user to choose from.
+
+Read the PRD (search for `PRD.md` first) and also read `.ralph/requirements.md` if it exists.
+
+Your job: propose 4 strategic outcomes a founder building this product would realistically optimize for. These are NOT product descriptions, PRD summaries, or design principles — they are observable user outcomes. A good Building Toward describes a user completing a measurable journey, not a feeling or quality bar.
+
+Each option should:
+- Describe an outcome you could observe a real user doing — something you could watch happen
+- Be specific to THIS product (not generic startup advice)
+- Lead to meaningfully different build decisions — if two options would produce the same product, they're not different enough
+- Start with what the user does, not with what the product is
+
+Every option MUST follow this format: "[short outcome] — [why it matters]". The short outcome before the dash should be under 15 words. The explanation after the dash adds context. The dashboard truncates at the dash, so the short outcome must stand alone.
+
+Examples of the right format (DO NOT use these literally — derive from the actual PRD):
+- "A user finishes the interview and copies the output into their AI tools in one session — if they don't complete the loop, nothing else matters"
+- "Every shared profile brings the next user — word-of-mouth is the growth engine"
+- "A new user hits their AHA moment before they consider closing the tab — first session retention is everything"
+- "A user who finished yesterday comes back today with a new use case — repeat usage proves real value"
+
+Examples of the WRONG tone:
+- "Maximize user engagement and retention metrics" (corporate speak)
+- "Build a comprehensive personal profile tool" (product description)
+- "Deliver value to knowledge workers" (too vague)
+- "Validate product-market fit through iterative development" (consultant speak)
+- "The synthesis must feel earned" (design principle, not an observable outcome)
+- "Make the output irreplaceably personal" (quality bar, not a user journey)
+- "Get users hooked in the first session" (vague — hooked how? doing what?)
+
+Write ONLY a `## Building Toward Options` section in `.ralph/intent.md`:
+
+```
+## Building Toward Options
+1. [option]
+2. [option]
+3. [option]
+4. [option]
+5. Other
+```
+
+Output behavior:
+- Write the options to `.ralph/intent.md`
+- Print each option clearly so the terminal script can display them
+- Do not output `<promise>COMPLETE</promise>`

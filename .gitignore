@@ -1,0 +1,24 @@
+# Ralph managed ignores
+.env
+.env.local
+.env.ralph
+__pycache__/
+*.pyc
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-electron/
+release/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

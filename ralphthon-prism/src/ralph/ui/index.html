@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prism</title>
+    <link rel="stylesheet" href="/styles.css?v=29" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <span class="brand">Prism</span>
+          <span class="brand-tagline">divergent build harness</span>
+          <span id="project-name" class="brand-project"></span>
+        </div>
+        <div class="topbar-narrative">
+          <span id="narrative-tag" class="ntag" data-state="building">Building</span>
+          <span id="narrative-headline" class="nhead">Initializing</span>
+        </div>
+        <div class="topbar-controls">
+          <label class="live-toggle">
+            <input id="auto-refresh" type="checkbox" />
+            <span>Live</span>
+          </label>
+          <button id="refresh-button" type="button" class="refresh-btn">Refresh</button>
+        </div>
+      </header>
+
+
+      <div id="iteration-timeline" class="iteration-timeline"></div>
+
+      <main class="grid-main">
+        <!-- Left: What Prism is building -->
+        <aside class="col-stories">
+          <div class="stories-head">
+            <div>
+              <p class="panel-eyebrow">What Prism is Building</p>
+              <p id="stories-subtitle" class="panel-subtitle">Stories from your plan and from discoveries</p>
+            </div>
+            <span id="stories-count" class="panel-count"></span>
+          </div>
+          <div id="stories-list" class="story-scroll"></div>
+        </aside>
+
+        <!-- Center: Knowledge Graph -->
+        <section class="col-graph">
+          <div class="graph-top">
+            <div>
+              <p class="panel-eyebrow graph-eyebrow">What Prism Learned</p>
+              <p id="graph-summary" class="graph-summary">As Prism builds, it captures observations here. High-value ones become opportunities, and the best opportunities become new stories.</p>
+              <p id="graph-meta" class="graph-meta"></p>
+            </div>
+          </div>
+          <div class="graph-canvas">
+            <svg id="graph-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Knowledge graph"></svg>
+          </div>
+          <div class="graph-bottom">
+            <div id="graph-legend" class="graph-legend"></div>
+            <div id="graph-detail" class="graph-detail"></div>
+          </div>
+          <div class="done-bar">
+            <p class="done-bar-eyebrow">Prism is done when</p>
+            <div id="done-gate" class="done-bar-gates"></div>
+          </div>
+        </section>
+
+        <!-- Right: Metrics + Done conditions -->
+        <aside class="col-right">
+          <div class="right-panel">
+            <div class="panel-metrics">
+              <p class="panel-eyebrow">How Prism is Doing</p>
+              <p class="panel-subtitle metrics-subtitle">Progress, exploration decisions, and remaining work</p>
+              <div id="metrics-panel" class="metrics-grid"></div>
+            </div>
+            <div class="panel-divider"></div>
+            <div class="panel-scoring">
+              <p class="panel-eyebrow">How scoring works</p>
+              <div id="scoring-explainer" class="scoring-explainer"></div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="status-bar">
+        <span id="status-loop" class="status-loop"></span>
+        <span id="status-updated" class="status-ts"></span>
+      </footer>
+    </div>
+
+    <script type="module" src="/app.js?v=29"></script>
+  </body>
+</html>

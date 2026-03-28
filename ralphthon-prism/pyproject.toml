@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ralph-harness"
+version = "0.1.0"
+description = "Spec-grounded, value-seeking divergence harness"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Jeff Kim" }
+]
+
+[project.scripts]
+ralph-dashboard = "ralph.dashboard:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ralph = ["ui/*.html", "ui/*.js", "ui/*.css"]

@@ -1,0 +1,16 @@
+appId: com.asterisk.app
+productName: "Asterisk"
+directories:
+  buildResources: resources
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - agent-prompt.md
+asarUnpack:
+  - agent-prompt.md
+mac:
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch: [universal]
